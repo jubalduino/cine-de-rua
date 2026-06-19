@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinemas de Rua</title>
+    
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Droid+Sans+Mono&family=Lato:wght@100;400;700&family=Source+Sans+Pro&display=swap" rel="stylesheet" />
+
+    <style>
+        /* ==========================================================================
+           1. RESET, CORES RETRÔ E FONTES
+           ========================================================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-family: 'Lato', sans-serif;
+            color: #f4f1ea;
+            background-color: #0d0d0d;
+        }
+
+        body {
+            -webkit-font-smoothing: antialiased;
+            background-image: linear-gradient(rgba(255,255,255,0.01) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(255,255,255,0.01) 1px, transparent 1px);
+            background-size: 4px 4px;
+        }
+
+        /* ==========================================================================
+           2. CABEÇALHO CINEMATOGRÁFICO (HEADER)
+           ========================================================================== */
+        .header-principal {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 40px 6%;
+            position: absolute;
+            width: 100%;
+            z-index: 10;
+            background: linear-gradient(to bottom, rgba(13,13,13,0.95), rgba(13,13,13,0));
+        }
+
+        .logo h1 {
+            font-size: 26px;
+            font-weight: 100;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+        }
+
+        .detalhe-logo {
+            font-weight: 700;
+            color: #cda250;
+            text-shadow: 0 0 10px rgba(205, 162, 80, 0.3);
+        }
+
+        .menu-navegacao a {
+            color: #f4f1ea;
+            text-decoration: none;
+            margin-left: 35px;
+            font-size: 12px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 400;
+            transition: all 0.3s ease;
+        }
+
+        .menu-navegacao a:hover {
+            color: #cda250;
+        }
+
+        .menu-navegacao .btn-menu {
+            border: 1px solid #cda250;
+            padding: 10px 20px;
+            border-radius: 0px;
+            color: #cda250;
+            background: transparent;
+        }
+
+        .menu-navegacao .btn-menu:hover {
+            background-color: #cda250;
+            color: #0d0d0d;
+        }
+
+        /* ==========================================================================
+           3. SEÇÃO tHEATRE BIJOU
+           ========================================================================== */
+        .secao-hero {
+            height: 90vh;
+            /* CORREÇÃO: Caminho limpo e padronizado para a pasta de imagens do servidor */
+            background-image: url('bijjou.jpg');
+            background-position: center center;
+            background-size: cover;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            position: relative;
+        }
+
+        .overlay-hero {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(13,13,13,0.4) 0%, rgba(13,13,13,0.85) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .overlay-hero h2 {
+            font-size: 48px;
+            font-weight: 100;
+            letter-spacing: 12px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            color: #f4f1ea;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+        }
+
+        .overlay-hero p {
+            font-size: 16px;
+            font-weight: 400;
+            max-width: 550px;
+            margin-bottom: 40px;
+            line-height: 1.8;
+            color: #b5b2aa;
+            letter-spacing: 1px;
+        }
+
+        .botao-estilizado {
+            display: inline-block;
+            padding: 15px 40px;
+            background-color: transparent;
+            color: #f4f1ea;
+            border: 1px solid #f4f1ea;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-weight: bold;
+            letter-spacing: 4px;
+            font-size: 11px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+
+        .botao-estilizado:hover {
+            background-color: #f4f1ea;
+            color: #0d0d0d;
+        }
+
+        /* ==========================================================================
+           4. CONTEÚDO E EXIBIÇÃO DAS SALAS (GALERIA)
+           ========================================================================== */
+        .container-conteudo {
+            padding: 100px 6%;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+/* Remove o sublinhado e define a cor padrão do link (Dourado/Amarelo Retrô) */
+        .info-cinema a {
+        text-decoration: none;
+        color: #ffcc00; /* Um dourado/amarelo cinematográfico. Se tiver um código hexadecimal próprio, substitua aqui */
+        transition: color 0.3s ease; /* Efeito suave ao passar o mouse */
+        }
+
+/* Efeito ao passar o mouse por cima do link (Hover) */
+        .info-cinema a:hover {
+        color: #ffffff; /* O link muda para branco, destacando a interação */
+        }
+        .titulo-secao {
+            font-size: 24px;
+            font-weight: 100;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            margin-bottom: 60px;
+            text-align: center;
+            color: #cda250;
+            position: relative;
+        }
+
+        .titulo-secao::after {
+            content: '';
+            display: block;
+            width: 40px;
+            height: 1px;
+            background-color: #cda250;
+            margin: 20px auto 0 auto;
+        }
+
+        .grid-cinemas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 50px;
+        }
+
+        .card-cinema {
+            background-color: #141414;
+            border: 1px solid #1f1f1f;
+            border-radius: 0px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .card-cinema:hover {
+            border-color: #cda250;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+        }
+
+        .imagem-container {
+            background-color: #000;
+            overflow: hidden;
+        }
+
+        .imagem-container img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            display: block;
+            filter: grayscale(30%) sepia(20%) brightness(90%);
+            transition: all 0.5s ease;
+        }
+
+        .card-cinema:hover .imagem-container img {
+            filter: grayscale(0%) sepia(0%) brightness(100%);
+            transform: scale(1.03);
+        }
+
+        .info-cinema {
+            padding: 35px;
+        }
+
+        .info-cinema h4 {
+            font-size: 24px;
+            font-weight: 400;
+            margin-bottom: 8px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .info-cinema .endereco {
+            font-family: 'Droid Sans Mono', monospace;
+            font-size: 11px;
+            color: #cda250;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .info-cinema .descricao {
+            font-size: 14px;
+            color: #9e9b95;
+            line-height: 1.8;
+        }
+
+        /* ==========================================================================
+           5. RODAPÉ VINTAGE (FOOTER)
+           ========================================================================== */
+        .rodape {
+            background-color: #060606;
+            padding: 80px 6%;
+            text-align: center;
+            border-top: 1px solid #141414;
+        }
+
+        .rodape p em {
+            font-size: 15px;
+            color: #8a8781;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .redes-sociais {
+            margin: 30px 0;
+        }
+
+        .redes-sociais a {
+            color: #b5b2aa;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+
+        .redes-sociais a:hover {
+            color: #cda250;
+        }
+
+        .copyright {
+            font-size: 11px;
+            color: #3b3a36;
+            margin-top: 30px;
+            letter-spacing: 1px;
+        }
+
+        /* ==========================================================================
+           6. RESPONSIVIDADE COMPLETA (MOBILE)
+           ========================================================================== */
+        @media (max-width: 768px) {
+            .header-principal {
+                flex-direction: column;
+                padding: 30px 20px;
+                text-align: center;
+            }
+            
+            .menu-navegacao {
+                margin-top: 25px;
+                width: 100%;
+                display: flex;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+            
+            .menu-navegacao a {
+                margin: 0;
+                font-size: 11px;
+            }
+
+            .overlay-hero h2 {
+                font-size: 32px;
+                letter-spacing: 6px;
+            }
+
+            .overlay-hero p {
+                font-size: 14px;
+            }
+
+            .grid-cinemas {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header-principal">
+        <div class="logo">
+            <h1>CINE d<span class="detalhe-logo">e RUA</span></h1>
+        </div>
+        <nav class="menu-navegacao">
+            <a href="#sobre">O Projeto</a>
+            <a href="#cinemas">Os Cinemas</a>
+            <a href="#contato" class="btn-menu">Apoiar</a>
+        </nav>
+    </header>
+
+    <section class="secao-hero">
+        <div class="overlay-hero">
+            <h2>Cine De Rua </h2>
+            <p> sendo resistência e fortalecendo o cinema de rua </p>
+            <a href="#cinemas" class="botao-estilizado">Conheça as Salas</a>
+        </div>
+    </section>
+<article class="card-cinema">
+                <div class="imagem-container">
+                    <img src="imagens.jpg\cinebijouu.webp" alt="Cine Bijou">
+                </div>
+                <div class="info-cinema">
+                    <h4>Bijou Theatre</h4>
+                    <p class="endereco">Onde hoje se localiza o Ed. Martinelli</p>
+                    <p class="descricao">Em 1907 este foi o primeiro cinema de São Paulo, O Cine Bijou Theatre foi
+                        inaugurado em 1907 por Francisco Serrador, um dos grandes pioneiros do mercado cinematográfico no Brasil. 
+                        Ele ficava localizado na antiga Rua de São Bento, nº 50.
+                        Naquela época, o cinema ainda era visto como uma curiosidade itinerante ou
+                        uma atração de feira. O Bijou foi revolucionário porque foi um dos primeiros espaços fixos, luxuosos e dedicados exclusivamente à 
+                        projeção de filmes na capital paulista. Ele atraía a elite cafeeira da época, que ia assistir às "fitas" (como eram chamados os filmes mudos) 
+                        acompanhada por orquestras ou pianistas ao vivo.<br>O Sucesso e o "Ponto Chic" da Elite
+                        O Bijou se tornou o coração da vida cultural do centro. Ele não era 
+                        apenas um cinema, mas um ponto de encontro social. As exibições traziam 
+                        curtas-metragens europeus (principalmente franceses e italianos) e os primeiros ensaios de jornais cinematográficos locais.
+                        O sucesso foi tanto que a região da Rua de São Bento e arredores passou a concentrar as principais novidades da noite paulistana.
+
+                        <br>A Demolição e o Prédio que Mudou Tudo<br>
+                        Na década de 1920, São Paulo começou a crescer num ritmo frenético e a desejar uma estética de metrópole internacional, 
+                        inspirada em Nova York e Chicago. O terreno ocupado pelo Bijou Theatre e por outros casarões vizinhos tornou-se extremamente valorizado.
+                        O imigrante italiano Giuseppe Martinelli (um próspero construtor e armador) comprou os lotes daquela área com um plano audacioso: 
+                        construir o primeiro arranha-céu da América Latina.
+                        Para que o gigante de concreto nascesse, o velho Cine Bijou Theatre foi demolido na década de 1920. No seu lugar (e no dos imóveis adjacentes), 
+                        começou a ser erguido o icônico Edifício Martinelli, inaugurado oficialmente em 1929.<br>O Cinema Volta ao Martinelli
+                        A história do cinema naquele pedaço de terra não terminou com a demolição do Bijou. O próprio Edifício Martinelli, para atrair o público e se 
+                        consolidar como o novo centro cultural da cidade, ganhou uma sala de cinema espetacular em sua base: o Cine Rosário (mais tarde chamado de Cine Metrópole), inaugurado na década de 1930.
+                        <br> O Cine Bijou Theatre foi o pioneiro que pavimentou o caminho para a cultura do cinema de rua em São Paulo. Ele "deu a vida" para que o Edifício Martinelli pudesse nascer, transformando a Rua de São Bento e a São João no epicentro do desenvolvimento vertical da cidade. 
+                </div>
+            </article>
+
+
+    <main id="cinemas" class="container-conteudo">
+        <h3 class="titulo-secao">Recomendações </h3>
+        
+        <div class="grid-cinemas">
+            <article class="card-cinema">
+                <div class="imagem-container">
+                    <img src="imagens.jpg\cinesala.jpg" alt="Cinesala Pinheiros">
+                </div>
+                <div class="info-cinema">
+                    <h4><a href="https://www.cinesala.com.br" target="_blank" >Cinesala</a></h4>
+                    <p class="endereco">Rua Fradique Coutinho, 361 - Pinheiros</p>
+                    <p class="descricao">Eleito o cinema mais confortável da cidade com seus exclusivos sofás, 
+                        ele reiventou a relção com cinema. Nascido em 1960 hoje em dia exibe grandes lançamentos e produções independentes.
+                        Ao longo das décadas seguintes, mudou de nome e de gestão algumas vezes, operando inclusive como Cine Sala dos Cineastas.</p>
+                </div>
+            </article>
+
+            <article class="card-cinema">
+                <div class="imagem-container">
+                    <img src="imagens.jpg/cine-maraba.jpg" alt="Cine Marabá">
+                </div>
+                <div class="info-cinema">
+                    <h4><a href="https://www.ingresso.com/cinema/playarte-multiplex-maraba?city=sao-paulo" target="_blank" >CINE MARABÁ</a></h4>
+                    <p class="endereco">Av. Ipiranga, 757 - Centro Histórico</p>
+                    <p class="descricao">Um patrimônio vivo da era de ouro dos grandes palácios de cinema de São Paulo. Inaugurado em 1953 pela lendária 
+                        Companhia Cinematográfica Serrador, o Marabá nasceu como um verdadeiro "palácio". Com capacidade original para quase 1.700 espectadores,
+                         ele ostentava uma arquitetura luxuosa com mármores, espelhos, grandes escadarias e lustres de cristal. Era o principal destaque da "Cinelândia Paulistana", 
+                         região que concentrava os cinemas mais elegantes da cidade.</p>
+                        
+                </div>
+            </article>
+
+             <article class="card-cinema">
+                <div class="imagem-container">
+                    <img src="imagens.jpg\cine-lt3.webp" alt="Cine LT3">
+                </div>
+                <div class="info-cinema">
+                    <h4><a href="https://www.cinelt3.com.br" target="_blank" >Cine LT3</a></h4>
+                    <p class="endereco"> Rua Apinajés, 135, Perdizes</p>
+                    <p class="descricao">Cinema de bairro inaugurado em 2022, aconchegante com pipoca caseirinha,
+                         é um dos projetos mais recentes e charmosos de resistência do cinema de rua.Conta com uma sala íntima 
+                         e super aconchegante de apenas 31 lugares, o Cine LT3 se destaca por sua curadoria refinada. 
+                         A programação mescla grandes lançamentos do cinema de arte, festivais independentes, documentários e mostras retrospectivas de clássicos antigos</p>
+                </div>
+            </article>
+
+             <article class="card-cinema">
+                <div class="imagem-container">
+                    <img src="imagens.jpg\belas-artes.webp" alt="Cine Belas Artes">
+                </div>
+                <div class="info-cinema">
+                    <h4><a href = "https://www.cinebelasartes.com.br/programacao-regular">Cine Belas Artes</a></h4>
+                    <p class="endereco"> Rua da Consolação, 2423 , Paulista </p>
+                    <p class="descricao">Inaugurado em 1956 na esquina da Consolação com a Paulista, o Cine 
+                        Belas Artes tornou-se o maior ponto de encontro intelectual de São Paulo.Após ter as 
+                        portas fechadas em 2011 devido à especulação imobiliária, o espaço motivou a maior mobilização cultural da história do país, conquistando mais de 90 mil assinaturas e o tombamento de sua fachada histórica.
+                        Reaberto em 2014 graças à pressão popular, o cinema resiste bravamente até hoje</p>
+                </div>
+            </article>
+
+             <article class="card-cinema">
+                <div class="imagem-container">
+                    <img src="imagens.jpg\cine-marquise.jpg" alt="Cine Marquise">
+                </div>
+                <div class="info-cinema">
+                    <h4><a href = "Cine Marquise">Cine Marquise</a></h4>
+                    <p class="endereco"> Av. Paulista, 2073 , Paulista</p>
+                    <p class="descricao">Localizado no icônico Conjunto Nacional na Avenida Paulista, o espaço nasceu in 1963 como Cine Bristol, uma sala luxuosa que viveu os anos dourados 
+                        do cinema de rua. Após fechar em 2008, o local passou por um longo hiato até ser completamente reformado e reaberto em 2021 como Cine Marquise. O projeto resgatou o 
+                        espírito clássico de calçada, mas injetou modernidade com poltronas premium, bomboniere gourmet e tecnologia de som Dolby Atmos</p>
+                </div>
+            </article>
+
+             <article class="card-cinema">
+                <div class="imagem-container">
+                    <img src="imagens.jpg\cinesesc.jpg" alt="Cine Sesc">
+                </div>
+                <div class="info-cinema">
+                    <h4>Cine Sesc</h4>
+                    <p class="endereco"> Rua Augusta, 2075, CerqueiraCésar </p>
+                    <p class="descricao">Inaugurado em 1979 em pleno coração da Rua Augusta, o CineSesc nasceu com a missão de 
+                        democratizar o cinema de arte. O suporte institucional do Sesc garantiu que o espaço se mantivesse impecável e moderno ao longo das décadas.
+                         É famoso por sua imensa tela de projeção, pelo icônico bar dentro da sala de cinema e por sediar festivais consagrados com ingressos a preços acessíveis.</p>
+                </div>
+            </article>
+
+             <article class="card-cinema">
+                <div class="imagem-container">
+                    <img src="imagens.jpg\reserva-cultural.jpg" alt="Reserva Cultural">
+                </div>
+                <div class="info-cinema">
+                    <h4>Reserva cultural</h4>
+                    <p class="endereco"> Av. Paulista, 900, Paulista </p>
+                    <p class="descricao">Inaugurado em 2005 pelo francês Jean-Thomas Bernardini, o Reserva Cultural ocupa o subsolo do histórico Edifício Gazeta.
+                         O espaço nasceu para preencher a lacuna deixada pelo antigo Cine Gazeta. Bernardini transformou o local em um complexo cultural focado no cinema europeu ,
+                          especialmente o francês , misturando salas de projeção com livraria, galeria de arte e um charmoso bistrô</p>
+                </div>
+            </article>
+
+             <article class="card-cinema">
+                <div class="imagem-container">
+                    <img src="imagens.jpg\cineclubecortina.jpg" alt="Cine Clube Cortina">
+                </div>
+                <div class="info-cinema">
+                    <h4>Cine Clube Cortina</h4>
+                    <p class="endereco"> Rua Araújo, 62 , República </p>
+                    <p class="descricao">É um dos conceitos mais inovadores do centro, inaugurado em 2022 em um antigo estacionamento desativado na República. 
+                        O Cortina nasceu com o conceito de espaço multicultural: funciona como bar de alta coquetelaria, restaurante, casa de shows e cinema 
+                        conceitual (onde as poltronas tradicionais dão lugar a charmosas cadeiras de praia dobráveis), atraindo a nova cena artística paulistana. 
+                        Atualmente funciona mais como bar, bitrô e balada</p>
+                </div>
+            </article>
+            
+            <article class="card-cinema">
+                <div class="imagem-container">
+                    <img src="imagens.jpg\satyros-bijou.jpg" alt="Cine Satyros Bijou">
+                </div>
+                <div class="info-cinema">
+                    <h4><a href "" >Satyros Bijou</a></h4>
+                    <p class="endereco"> Praça Franklin Roosvelt, 172, República </p>
+                    <p class="descricao">O Cine Bijou original nasceu em 1962 na Praça Roosevelt e fez história como o primeiro cinema de arte de São Paulo,
+                         sendo um polo de resistência política e exibição de filmes censurados durante a Ditadura Militar. Fechou nos anos 70 e virou teatro. 
+                         Em 2022, a companhia de teatro Os Satyros resgatou o espaço e o reabriu, rebatizando-o para dar continuidade ao legado de cinema autoral e debates políticos.</p>
+                </div>
+            </article> 
+            
+            <article class="card-cinema">
+                <div class="imagem-container">
+                    <img src="imagens.jpg\belas-artes.webp" alt="Cine Belas Artes">
+                </div>
+                <div class="info-cinema">
+                    <h4>Cine Olido</h4>
+                    <p class="endereco">  </p>
+                    <p class="descricao"></p>
+                </div>
+            </article> 
+            
+            <article class="card-cinema">
+                <div class="imagem-container">
+                    <img src="imagens.jpg\belas-artes.webp" alt="Cine Belas Artes">
+                </div>
+                <div class="info-cinema">
+                    <h4>Cine Copan</h4>
+                    <p class="endereco">  </p>
+                    <p class="descricao"></p>
+                </div>
+            </article> 
+
+              <article class="card-cinema">
+                <div class="imagem-container">
+                    <img src="imagens.jpg\belas-artes.webp" alt="Cine Belas Artes">
+                </div>
+                <div class="info-cinema">
+                    <h4>Cine Segall</h4>
+                    <p class="endereco">  </p>
+                    <p class="descricao"></p>
+                </div>
+            </article> 
+
+              <article class="card-cinema">
+                <div class="imagem-container">
+                    <img src="imagens.jpg\belas-artes.webp" alt="Cine Belas Artes">
+                </div>
+                <div class="info-cinema">
+                    <h4>Cinemateca Brasileira</h4>
+                    <p class="endereco">  </p>
+                    <p class="descricao"></p>
+                </div>
+            </article> 
+
+            
+            <article class="card-cinema">
+                <div class="imagem-container">
+                    <img src="imagens.jpg\belas-artes.webp" alt="Cine Belas Artes">
+                </div>
+                <div class="info-cinema">
+                    <h4>Reserva cultural</h4>
+                    <p class="endereco">  </p>
+                    <p class="descricao"></p>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <footer id="contato" class="rodape">
+        <p><em>Preservando a experiência mágica do cinema na calçada.</em></p>
+        <div class="redes-sociais">
+            <a href="https://instagram.com/julianna.balduino" target="_blank">Instagram</a>
+        </div>
+        <p class="copyright">&copy; 2026 Movimento Fortaleça o Cinema de Rua.</p>
+    </footer>
+
+</body>
+</html>
